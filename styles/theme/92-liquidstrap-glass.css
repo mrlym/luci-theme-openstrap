@@ -380,10 +380,29 @@
 			background-color: var(--os-lg-surface-elev);
 			background-image: var(--os-lg-sheen);
 			border: 1px solid var(--os-lg-rim);
+			border-inline-start: 3px solid var(--os-accent);
 			border-radius: calc(var(--os-radius-lg) + 4px);
 			box-shadow: var(--os-lg-shadow);
 			backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
 			-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+		}
+		.modal.warning,
+		.modal.alert-message.warning:not(.btn) {
+			border-inline-start-color: var(--os-warn);
+		}
+		.modal.error,
+		.modal.danger,
+		.modal.alert-message.error:not(.btn),
+		.modal.alert-message.danger:not(.btn) {
+			border-inline-start-color: var(--os-danger);
+		}
+		.modal.success,
+		.modal.alert-message.success:not(.btn) {
+			border-inline-start-color: var(--os-good);
+		}
+		.modal.spinning::before,
+		.alert-message.spinning::before {
+			background: var(--os-accent);
 		}
 
 		/* ---------- iOS 26 floating capsule tab bar & segmented controls ---------- */
