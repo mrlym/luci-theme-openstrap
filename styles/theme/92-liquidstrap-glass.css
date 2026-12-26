@@ -262,22 +262,26 @@
 			.alert-message:not(.btn), .os-search-box):not(:is(.cbi-section, .cbi-section-node, .panel, .os-login, .modal) *) {
 			background-color: var(--os-lg-surface);
 			background-image: var(--os-lg-sheen);
-			border: 1px solid var(--os-lg-rim);
 			box-shadow: var(--os-lg-shadow);
 		}
+		:root:not([data-glass]) :is(.cbi-section, .cbi-map > .cbi-section-node, .panel, .os-login,
+			.os-search-box):not(:is(.cbi-section, .cbi-section-node, .panel, .os-login, .modal) *) {
+			border: 1px solid var(--os-lg-rim);
+		}
 		/* Restore footstrap's 3px semantic left accent stripe on alert banners & toasts
-		 * (e.g. "正在等待配置被应用..."), overriding the uniform 1px glass border above. */
-		:root:not([data-glass]) .alert-message:not(.btn) {
+		 * (e.g. "正在等待配置被应用..."), never overwritten by the uniform 1px card border above. */
+		:root .alert-message:not(.btn) {
+			border: 1px solid var(--os-lg-rim);
 			border-inline-start: 3px solid var(--os-accent);
 		}
-		:root:not([data-glass]) .alert-message.warning:not(.btn) {
+		:root .alert-message.warning:not(.btn) {
 			border-inline-start-color: var(--os-warn);
 		}
-		:root:not([data-glass]) .alert-message.error:not(.btn),
-		:root:not([data-glass]) .alert-message.danger:not(.btn) {
+		:root .alert-message.error:not(.btn),
+		:root .alert-message.danger:not(.btn) {
 			border-inline-start-color: var(--os-danger);
 		}
-		:root:not([data-glass]) .alert-message.success:not(.btn) {
+		:root .alert-message.success:not(.btn) {
 			border-inline-start-color: var(--os-good);
 		}
 		/* Third-party LuCI service apps (Open-Box, OpenClash, Nikki, honk, PassWall, etc.):
@@ -376,6 +380,7 @@
 			backdrop-filter: blur(22px) saturate(145%);
 			-webkit-backdrop-filter: blur(22px) saturate(145%);
 		}
+		#modal_overlay > .modal,
 		.modal {
 			background-color: var(--os-lg-surface-elev);
 			background-image: var(--os-lg-sheen);
@@ -386,16 +391,20 @@
 			backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
 			-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
 		}
+		#modal_overlay > .modal.warning,
 		.modal.warning,
 		.modal.alert-message.warning:not(.btn) {
 			border-inline-start-color: var(--os-warn);
 		}
+		#modal_overlay > .modal.error,
+		#modal_overlay > .modal.danger,
 		.modal.error,
 		.modal.danger,
 		.modal.alert-message.error:not(.btn),
 		.modal.alert-message.danger:not(.btn) {
 			border-inline-start-color: var(--os-danger);
 		}
+		#modal_overlay > .modal.success,
 		.modal.success,
 		.modal.alert-message.success:not(.btn) {
 			border-inline-start-color: var(--os-good);

@@ -9,7 +9,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-theme-liquidstrap
 LUCI_NAME:=luci-theme-liquidstrap
-PKG_VERSION:=1.0.6
+PKG_VERSION:=1.0.7
 PKG_RELEASE:=1
 PKG_SRC_VERSION:=$(PKG_VERSION)
 PKG_PO_VERSION:=$(PKG_VERSION)-r$(PKG_RELEASE)
